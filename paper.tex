@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\author{Tiago de Gaspari}
+\date{Research draft \quad December 2026}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The exact partitioning function of real-valued decision stumps}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single threshold test orders the examples by one feature and separates an initial segment from its complement. We prove that the elementary upper bound of Leboeuf, LeBlanc and Marchand on the number of different unordered binary partitions is attained simultaneously at all subset sizes. The key is a perfect matching in a layered subset graph. Permutation symmetry forces every odd set of vertices to have enough outgoing weight. The proof, including the matching criterion and the realization by real scores, is formalized in Lean 4.
+\end{abstract}
+\section{The question}
+Consider $m$ named examples and $d$ real features. A decision stump asks whether one feature is at most a threshold. Count the resulting divisions into two nonempty groups, identifying a division with its reversal. Let $\pi(m,d)$ be the maximum over the feature values. A feature can supply at most $m-1$ divisions, but different features can repeat the same division. The question is whether all repetitions beyond those forced by counting can be avoided.
+
+\begin{theorem}\label{main}
+For $m\ge 2$ and $d\ge 1$,
+\[
+\pi(m,d)=\frac12\sum_{i=1}^{m-1}\min\left\{2d,\binom mi\right\}.
+\]
+The maximum can be attained with distinct values in each column. With a budget of zero features the count is zero.
+\end{theorem}
+The conjecture appeared in \cite{first}. Theorem 7 of \cite{tree} gives the upper bound and proves equality when $2d\le m$, when $2d$ reaches the middle binomial coefficient, or when $m\le 7$. The conjecture immediately following that theorem asks for equality throughout. Our construction addresses the intermediate regime as well. We make no claim of priority.
+
+For example, for $m=8,d=5$ the following columns are written as rows in increasing order of value. A digit denotes an example.
+\[
+17648235\quad37465182\quad43215876\quad63214587\quad23714568.
+\]
+There are 35 gaps. The ends give only eight distinct singleton sides among ten occurrences. Checking the other sizes gives 33 distinct partitions in total. The count quantifies the expressive capacity of one test. It does not measure prediction accuracy.
+
+\section{Chains growing from both ends}
+Fix the ground set $I$ of examples. Put $D=2d$, $r=\lfloor m/2\rfloor$ and $N_i=\binom mi$. At size $i$, a feature supplies at most one initial and one final segment. This remains true with ties, since two distinct strictly separated low sides of the same size would force opposite strict inequalities between a pair of examples. Counting both sides and dividing by two gives the upper bound.
+
+A half-chain consists of nested sets $A_0,\ldots,A_r$ with $|A_i|=i$. Two half-chains with disjoint final sets fit at opposite ends of one ordering. List the successive additions of the first chain, then the unused element if any, then the successive additions of the second in reverse. We seek $D$ half-chains paired in this way that cover $\min(D,N_i)$ different sets at every level $i\le r$.
+
+Assume first $2\le D\le N_r$. Choose $\ell+1$ as the first level with $N_{\ell+1}\ge D$. Then $N_\ell<D$. Start with one slot for each $\ell$-set and $D-N_\ell$ additional slots carrying the empty set. These $D$ slots are called seeds. At each level $i$ above $\ell$ through $r$, use one slot for every $i$-set.
+
+\section{The matching graph}
+Give every slot an outer vertex and every nonseed slot an inner vertex. Join the two vertices of a slot. From each outer vertex below level $r$, join to the inner vertices of the next level whose sets contain its set. In particular every extra seed can reach every slot of level $\ell+1$. At level $r$, join outer vertices with disjoint sets. These are the only outer-to-outer edges. The graph has even order, since only seeds contribute one vertex and there are $D$ seeds.
+
+Write $s_\ell=D$ and $s_i=N_i$ above the seeds. Put $\rho_i=D/s_i$. Give each same-slot edge weight $1-\rho_i$. Each outer vertex divides $\rho_i$ equally among its upward edges, or among its disjoint partners at the top. The top assignment is symmetric because all top sets have the same number of partners. Every upward neighborhood is nonempty and every top set has a disjoint partner.
+
+Every vertex has incident weight one. For an inner vertex this follows from the total flow $D$ from the preceding level and transitivity of permutations of $I$ on the receiving sets. Permutations preserve all weights and fix the extra seeds. The total weight on ordered top-to-top edges is $D$, an even integer.
+
+\begin{lemma}\label{cut}
+For every odd set $A$ of vertices, the weight $\delta(A)$ of edges from $A$ to its complement is at least one.
+\end{lemma}
+\begin{proof}
+Among odd sets choose one minimizing $\delta$, and break ties by smallest cardinality. Any image $A'$ under a weight-preserving permutation either equals $A$ or is disjoint from $A$. Indeed, suppose there is a proper nonempty overlap. If its size is odd, use
+\[
+\delta(A\cap A')+\delta(A\cup A')\le \delta(A)+\delta(A').
+\]
+Both sets on the left are odd, so the smaller intersection is also a minimizer. If the overlap is even, apply the same inequality with the complement of $A'$ and use complement symmetry. The two differences are odd and smaller. Both cases contradict minimality. The displayed inequality follows by counting contributions of individual nonnegative edges.
+
+For any partition $A=P\sqcup Q$, write $w(P,P)$ for the internal weight counted in both directions. Subtracting the two degree sums yields
+\[
+\big|\,|P|-|Q|-w(P,P)+w(Q,Q)\,\big|\le\delta(A).
+\]
+The cross terms cancel. It suffices to find a coloring in which the internal weight difference is an even integer, because $|P|-|Q|$ is odd.
+
+If $A$ contains every top outer vertex or contains none of them, use the outer and inner colors. The only internal same-color mass is respectively $D$ or zero. Otherwise, a transposition of two elements $a,b$ sends some top set in $A$ to one outside $A$. To see this, move from a present top set to a missing one by replacing one element at a time and take the first crossing. The transposed image of $A$ must be disjoint from $A$. Thus no vertex of $A$ is fixed. Every slot represented in $A$ contains exactly one of $a,b$.
+
+Now reverse the outer and inner colors at slots containing $a$. On any nested edge within $A$, the two sets contain the same one of $a,b$. The colors remain opposite. The same holds for a same-slot edge. Disjoint top partners contain different members of the pair, so their new colors are opposite as well. There is no internal same-color mass. This proves the bound for a minimizer and hence for all odd sets.
+\end{proof}
+
+\begin{lemma}
+The positive-weight graph has a perfect matching.
+\end{lemma}
+\begin{proof}
+After deleting a set $S$, each remaining odd component sends at least one unit of weight to $S$ by Lemma~\ref{cut}. The total available weight is at most $|S|$. Tutte's perfect matching criterion applies.
+
+For completeness, the formalization proves the needed direction of the criterion. A pack consists of disjoint odd blocks outside $S$, each with neighbors only inside itself or in $S$. Assume every pack has at most $|S|$ blocks. Choose an equality pack maximizing $|S|$, starting with the empty pack if necessary. It covers everything outside $S$. An odd leftover could be added as a block, and a nonempty even leftover would allow one more deletion and one more block. Hall's condition pairs the blocks to distinct neighbors in $S$, since any subfamily is a pack for its own external neighborhood.
+
+In a block $B$ remove its matched vertex $v$. The pack condition persists in $B\setminus\{v\}$. Otherwise some deletion $T$ leaves at least $|T|+1$ odd blocks. Replace $B$ by these blocks and add $T\cup\{v\}$ to $S$. If the local count is at least $|T|+2$, this contradicts the global condition or maximality. If it is exactly $|T|+1$, the unused portion of $B\setminus(T\cup\{v\})$ has odd size and supplies one more block. Induction on the number of vertices now matches each remainder, completing the matching. The empty graph is the base case.
+\end{proof}
+
+\section{From a matching to the maximum}
+Follow a seed's matching edge to the next inner vertex. Its outer partner in the same slot cannot match internally and must continue upwards, or across the top. At every level the active slots are precisely those whose two vertices are not matched together. Induction gives $D$ distinct active slots at each level above $\ell$, one per seed. Matching across the top therefore pairs the seeds without fixed points, with disjoint top sets.
+
+Below $\ell$, inject each level $i$ into level $i+1$ by inclusion. Hall's condition holds because each $i$-set has $m-i$ extensions and an extension has $i+1$ predecessors, with $m-i\ge i+1$. Give every extension its assigned predecessor, choosing an arbitrary predecessor when unassigned. Following these choices down from all real seeds covers every smaller set. At an extra seed, choose an arbitrary nested completion below its first visited $(\ell+1)$-set. We now have the required half-chains.
+
+If $D>N_r$, start with the largest even $D'\le N_r$. Every lower level is already covered since $N_i$ increases strictly up to $r$. At most one middle set is missing. One further ordering can start with that set and the budget allows it when needed. Repeat columns to fill any spare budget.
+
+Pairing the half-chains realizes the required counts at all smaller sizes. Complementation gives the other sizes. Every nontrivial partition has two different sides, exactly one containing a fixed distinguished example. This proves Theorem~\ref{main}.
+
+\section{Formal statement and reproducibility}
+The Lean development begins with the pack criterion in \texttt{Marriage.lean}. The odd-cut argument spans \texttt{Fractional}, \texttt{Layers} and \texttt{Symmetry}. The modules \texttt{Paths}, \texttt{Cube}, \texttt{Down} and \texttt{Chains} build the paired chains. In \texttt{Stumps}, a score is the number of final segments containing the example minus the number of initial segments containing it. This separates the desired sides strictly. The lemma \texttt{threshold} turns a nonempty low side into a threshold test by taking its maximum. The theorem \texttt{stump\_exact} counts partitions for at most $d$ real columns, allowing ties.
+
+Finally \texttt{Splits.exactColumns} in \texttt{Indexed.lean} replaces scores by ranks using a fixed tie break, preserves every strict cut, and supplies exactly $d$ injective columns. This proves attainment even with distinct rows for $d>0$. The file \texttt{Literal.lean} proves that counting the side containing a distinguished example gives a bijection with unordered pairs of nonempty blocks defined by actual thresholds. Its theorem \texttt{Splits.Audit.twiceExact} states the doubled equality for all positive $m,d$, allowing ties within a feature and requiring distinct rows. For $m=1$ the family is empty.
+
+Run \texttt{sh verify.sh} to check the proof. The finite examples in \texttt{orders.js} use a separate graph matching implementation and can be checked by \texttt{python3 test.py}. They are unnecessary for the theorem.
+
+\paragraph{Acknowledgment.} OpenAI Codex assisted with proof discovery, formalization, experiments and writing. Lean checks the formal statements. Interpretation and research priority warrant independent review.
+\begin{thebibliography}{2}
+\bibitem{first} J.-S. Leboeuf, F. LeBlanc and M. Marchand. \href{https://proceedings.neurips.cc/paper_files/paper/2020/file/d2a10b0bd670e442b1d3caa3fbf9e695-Paper.pdf}{Decision trees as partitioning machines to characterize their generalization properties}. NeurIPS 2020.
+\bibitem{tree} J.-S. Leboeuf, F. LeBlanc and M. Marchand. \emph{Generalization Properties of Decision Trees on Real-valued and Categorical Features}. 2022. \href{https://arxiv.org/abs/2210.10781}{arXiv:2210.10781}, Theorem 7 and following conjecture.
+\end{thebibliography}
+\end{document}

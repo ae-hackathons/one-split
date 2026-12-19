@@ -1,0 +1,9 @@
+2 examples, all 1 feature budgets through saturation passed.
+3 examples, all 2 feature budgets through saturation passed.
+4 examples, all 3 feature budgets through saturation passed.
+5 examples, all 5 feature budgets through saturation passed.
+6 examples, all 10 feature budgets through saturation passed.
+7 examples, all 18 feature budgets through saturation passed.
+8 examples, all 35 feature budgets through saturation passed.
+9 examples, all 63 feature budgets through saturation passed.
+8 examples, 5 columns, 33 partitions 17648235 37465182 43215876 63214587 23714568

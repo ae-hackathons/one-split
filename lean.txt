@@ -1,0 +1,19 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking Marriage
+Checking Fractional
+Checking Layers
+Checking Symmetry
+Checking Paths
+Checking Cube
+Checking Down
+Checking Chains
+'Splits.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stumps
+'Splits.stump_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Indexed
+'Splits.exactColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Literal
+'Splits.Audit.exactPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.Audit.twiceExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof checks completed
