@@ -115,3 +115,31 @@ The formula works for arbitrary real measurements. It gives a maximum over possi
 Leboeuf, LeBlanc and Marchand, Theorem 7, https://arxiv.org/pdf/2210.10781#page=10
 
 Indexed.lean, Splits.exactColumns, and paper.pdf, Sections 1 to 4.
+
+## Formal proof in Lean 4
+
+[Slides 9–12](talk.pdf#page=9) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
+### 9. The exact number of splits
+
+For m distinct rows and d real features, each group of size i must come from the low or high end of a feature. At most 2d groups can occur, and there are only C(m,i) possible groups of that size.
+
+The theorem maximizes over data sets. Ties within a column are allowed. The next slides continue this same declaration.
+
+### 10. One row gives no split
+
+A split needs two nonempty groups. With one row, both the set of splits and the sum in the formula are empty. The proof supplies a data set and checks the upper bound for every other one.
+
+The agreement lemma counts an unordered pair once by identifying the side that contains a fixed row.
+
+### 11. One set of orders reaches every bound
+
+A perfect matching joins nested groups and pairs disjoint ends. Reading each pair from opposite ends gives one feature order. The lemma attained supplies a data set that meets every size bound together.
+
+The matching uses a weighted graph. Every odd vertex set sends at least one unit of weight outside. Deleting s vertices can therefore leave at most s odd components, giving the perfect matching criterion.
+
+### 12. The construction attains the maximum
+
+The first part of exactPairs gives a data set attaining the bound. Its second part bounds every data set. Doubling both counts gives the stated equality with no division or rounding.
+
+This closes the preceding theorem. The appendix notes contain the matching proof and all the Lean modules that connect it to real thresholds.

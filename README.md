@@ -1,5 +1,9 @@
 # One Split, How Many Ways?
 
+**Formal proof in Lean 4**
+
+[Slides 9–12](talk.pdf#page=9) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
 [Live demo](https://ae-hackathons.github.io/one-split/) · [Research paper](https://ae-hackathons.github.io/one-split/paper.pdf) · [Formal theorem](Literal.lean) · [Slides](https://ae-hackathons.github.io/one-split/talk.pdf) · [Speaker notes](TALK.md)
 
 ![Interactive example](cover.png)
